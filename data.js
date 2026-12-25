@@ -346,7 +346,7 @@ const DATA = [
     usr_name: "谷故菇菇菇菇菇",
     looks: [
       {
-        user_picture: "谷故菇菇菇菇菇1.jpg",
+        user_picture: "谷故菇菇菇菇菇1.png",
         user_content: "這是魔術...對吧?",
         user_Goofy: [
           "這是魔術對吧？哪家魔術師會穿著黑白女僕裝、拿一把比你人還長的木工大鋸子對著拉拉肥直接往下鋸啦！",
