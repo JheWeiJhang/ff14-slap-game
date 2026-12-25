@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FF14自己打不要噗街 惡搞賞巴掌大賽</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 啟動頁 -->
+<div id="splash">
+  <div class="splash-card">
+    <p class="dc">FF14自己打不要噗街</p>
+    <h1><span>惡搞賞巴掌大賽</span></h1>
+    <p class="slogan">線上打不夠，線下可以自己按個夠！</p>
+    <p class="disclaimer">純屬惡搞，不要放在心上。<br>大家都是好朋友，笑一笑就過去了。</p>
+    <p class="field-label">你的角色名稱 (聊天視窗會顯示是誰在動手)</p>
+    <input class="name-input" id="playerName" maxlength="16" placeholder="例如:無名光之戰士" autocomplete="off">
+    <button class="btn-main" id="enter">進入大賽</button>
+  </div>
+</div>
+
+<header class="mini">
+  <b>FF14自己打不要噗街</b> 惡搞賞巴掌大賽
+  <span class="combo-badge" id="comboBadge" aria-live="polite"></span>
+</header>
+
+<main class="stage" id="stage">
+  <!-- FF14 極限技 LB 量表 -->
+  <div class="lb-wrap" id="lbWrap" aria-label="極限技量表">
+    <div class="lb-top">
+      <span class="lb-label">LIMIT BREAK</span>
+      <span class="lb-bars" id="lbBars">
+        <span class="lb-seg" id="lbSeg1"><i class="lb-fill"></i></span>
+        <span class="lb-seg" id="lbSeg2"><i class="lb-fill"></i></span>
+        <span class="lb-seg" id="lbSeg3"><i class="lb-fill"></i></span>
+      </span>
+      <span class="lb-status" id="lbStatus">0%</span>
+    </div>
+    <!-- 詠唱條 (Cast Bar) -->
+    <div class="castbar" id="castbar" aria-hidden="true">
+      <span class="cast-name" id="castName">詠唱中...</span>
+      <div class="cast-track"><div class="cast-fill" id="castFill"></div></div>
+    </div>
+  </div>
+
+  <div class="card" id="card">
+    <!-- FF14 目標鎖定框：顯示具體 HP 數值、血條與 Debuff 狀態圖示 -->
+    <div class="target-hud">
+      <span class="target-lv">Lv.100</span>
+      <div class="target-hp-wrap">
+        <span class="target-hp-bar"><i id="targetHp"></i></span>
+        <span class="target-hp-num" id="targetHpText">100,000 / 100,000</span>
+      </div>
+      <div class="debuff-tray" id="debuffTray" aria-label="負面狀態"></div>
+      <span class="target-status" id="targetStatus"></span>
+    </div>
+
+    <!-- 放大版角色圓圈展示框 + 背景景深襯底 + 漫畫速度線 + 臉紅效果 -->
+    <div class="photo-wrap" id="photoWrap">
+      <div class="aether-ring" id="aetherRing"></div>
+      <div class="speed-lines" id="speedLines"></div>
+      <div class="mark"></div>
+      <div class="overhead-marker" id="overheadMarker"></div>
+    </div>
+
+    <div class="name-row">
+      <h2 class="name" id="name"></h2>
+      <span class="look-pill" id="lookPill"></span>
+    </div>
+    <p class="content" id="content"></p>
+
+    <button class="btn-main" id="slapBtn">賞巴掌</button>
+    <p class="count" id="count"></p>
+  </div>
+
+  <!-- 畫布粒子 & 軌跡層 -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- 多造型 FF14 手掌容器 -->
+  <div class="hand" id="hand" aria-hidden="true"></div>
+
+  <!-- 飄浮傷害數字容器 -->
+  <div class="dmg-layer" id="dmgLayer" aria-hidden="true"></div>
+
+  <div class="goofy" id="goofy" aria-live="polite"></div>
+</main>
+
+<div class="bottom-actions">
+  <button class="btn-ghost" id="randomBtn">🎲 隨機換人</button>
+  <button class="btn-ghost" id="bgmBtn" title="切換背景音樂">🎵 音樂開</button>
+  <button class="btn-ghost" id="nextBgmBtn" title="隨機換下一首 (快捷鍵 N)">⏭ 換下一首</button>
+  <button class="btn-ghost" id="voiceBtn" title="切換角色哀號語音">🗣️ 哀號開</button>
+  <button class="btn-ghost" id="muteBtn" title="切換全部聲音">🔊 總音量開</button>
+  <div class="now-playing" id="nowPlaying" aria-live="polite">🎼 進入大賽後開始播放</div>
+</div>
+
+<section class="chat" aria-label="聊天視窗">
+  <div class="chat-head">
+    <span>戰鬥紀錄 / 情感表現</span>
+    <span class="chat-channel">[部隊] [小隊] [情感]</span>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+</section>
+<footer>純屬惡搞，不要放在心上。線上打不夠，線下可以自己按個夠。</footer>
+
+<script src="data.js"></script>
+<script src="bgm.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
